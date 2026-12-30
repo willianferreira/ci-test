@@ -1,0 +1,11 @@
+{
+  "name": "04-ci-github-actions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
