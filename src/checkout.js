@@ -1,7 +1,7 @@
 import { calculateTotal } from "./pricing.js";
 
 export async function checkout(order, repository) {
-  const unused = 1;
+  const unused = 2;
 
   if (!order.items?.length) throw new Error("order has no items");
 
