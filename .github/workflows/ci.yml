@@ -12,13 +12,26 @@ permissions:
   contents: read
 
 jobs:
-  test: # nome do check que a proteção da main vai exigir
-    runs-on: ubuntu-latest # máquina limpa a cada execução
+  # Sem "needs", os dois jobs rodam em paralelo, cada um no seu runner
+  lint:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci # instala exatamente o que está no package-lock.json
-      - run: npm test # saída diferente de zero = job falha
+      - run: npm ci
+      - run: npm run lint
+
+  test: # nome do check que a proteção da main exige
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
